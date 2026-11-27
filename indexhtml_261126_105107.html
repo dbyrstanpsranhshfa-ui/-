@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ربات مستقل دایره جنایی | نسخه کامل و دقیق</title>
+<style>
+:root {
+--bg: #070b14;
+--surface: #0e1626;
+--surface-2: #152036;
+--surface-3: #1c2a46;
+--border: rgba(148, 163, 184, 0.16);
+--text: #f8fafc;
+--muted: #94a3b8;
+--gold: #f59e0b;
+--cyan: #06b6d4;
+--emerald: #10b981;
+--rose: #f43f5e;
+--violet: #a855f7;
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+font-family: Tahoma, "Vazirmatn", sans-serif;
+background:
+radial-gradient(circle at top right, rgba(6, 182, 212, 0.14), transparent 42%),
+radial-gradient(circle at top left, rgba(168, 85, 247, 0.14), transparent 42%),
+var(--bg);
+color: var(--text);
+min-height: 100vh;
+padding: 16px;
+line-height: 1.7;
+}
+
+.app {
+max-width: 940px;
+margin: 0 auto;
+}
+
+.topbar {
+background: linear-gradient(135deg, rgba(21, 32, 54, 0.96), rgba(14, 22, 38, 0.96));
+border: 1px solid var(--border);
+border-radius: 20px;
+padding: 18px;
+margin-bottom: 16px;
+box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+}
+
+.brand-row {
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+gap: 12px;
+margin-bottom: 14px;
+}
+
+.brand-title {
+font-size: 1.2rem;
+font-weight: 700;
+color: #fff;
+}
+
+.badge {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+padding: 5px 12px;
+border-radius: 999px;
+font-size: 0.78rem;
+font-weight: 700;
+background: rgba(16, 185, 129, 0.16);
+color: #6ee7b7;
+border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.stats {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+gap: 10px;
+}
+
+.stat-box {
+background: var(--surface-2);
+border: 1px solid var(--border);
+border-radius: 14px;
+padding: 10px 12px;
+}
+
+.stat-label {
+font-size: 0.75rem;
+color: var(--muted);
+}
+
+.stat-value {
+font-size: 0.96rem;
+font-weight: 700;
+color: var(--gold);
+margin-top: 2px;
+word-break: break-all;
+}
+
+.tabs {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 8px;
+margin-bottom: 16px;
+}
+
+.tab-btn {
+background: var(--surface);
+color: var(--muted);
+border: 1px solid var(--border);
+border-radius: 14px;
+padding: 11px 8px;
+font-family: inherit;
+font-size: 0.85rem;
+font-weight: 700;
+cursor: pointer;
+transition: 0.2s ease;
+}
+
+.tab-btn.active {
+background: linear-gradient(135deg, rgba(6, 182, 212, 0.25), rgba(168, 85, 247, 0.25));
+color: #fff;
+border-color: rgba(6, 182, 212, 0.65);
+}
+
+.panel {
+display: none;
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: 20px;
+padding: 18px;
+margin-bottom: 18px;
+box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.panel.active {
+display: block;
+}
+
+h2 {
+font-size: 1.05rem;
+margin-bottom: 10px;
+color: #fff;
+}
+
+p.desc {
+font-size: 0.85rem;
+color: var(--muted);
+margin-bottom: 14px;
+}
+
+.grid-2 {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+gap: 12px;
+}
+
+.field {
+margin-bottom: 12px;
+}
+
+label {
+display: block;
+font-size: 0.82rem;
+color: #cbd5e1;
+margin-bottom: 6px;
+font-weight: 700;
+}
+
+input, select, textarea {
+width: 100%;
+background: var(--surface-2);
+color: var(--text);
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 10px 12px;
+font-family: inherit;
+font-size: 0.88rem;
+outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+border-color: var(--cyan);
+}
+
+textarea {
+min-height: 85px;
+resize: vertical;
+}
+
+.btn-row {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+margin-top: 8px;
+}
+
+button.action-btn {
+background: linear-gradient(135deg, var(--cyan), #0284c7);
+color: #fff;
+border: none;
+border-radius: 12px;
+padding: 10px 15px;
+font-family: inherit;
+font-size: 0.84rem;
+font-weight: 700;
+cursor: pointer;
+}
+
+button.gold-btn {
+background: linear-gradient(135deg, var(--gold), #d97706);
+color: #090d16;
+}
+
+button.green-btn {
+background: linear-gradient(135deg, var(--emerald), #059669);
+color: #fff;
+}
+
+button.red-btn {
+background: linear-gradient(135deg, var(--rose), #be123c);
+color: #fff;
+}
+
+button.ghost-btn {
+background: var(--surface-2);
+color: var(--text);
+border: 1px solid var(--border);
+}
+
+.case-card {
+background: var(--surface-2);
+border: 1px solid var(--border);
+border-radius: 16px;
+padding: 14px;
+margin-bottom: 12px;
+}
+
+.case-head {
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+gap: 8px;
+margin-bottom: 8px;
+}
+
+.tag {
+font-size: 0.74rem;
+padding: 3px 10px;
+border-radius: 999px;
+font-weight: 700;
+}
+
+.tag-active {
+background: rgba(16, 185, 129, 0.18);
+color: #6ee7b7;
+}
+
+.tag-inactive {
+background: rgba(244, 63, 94, 0.18);
+color: #fda4af;
+}
+
+.tag-diff {
+background: rgba(245, 158, 11, 0.18);
+color: #fcd34d;
+}
+
+.timeline-preview {
+background: var(--surface-3);
+border-radius: 12px;
+padding: 10px 12px;
+margin-bottom: 10px;
+font-size: 0.8rem;
+color: #e2e8f0;
+}
+
+pre {
+background: #050811;
+border: 1px solid var(--border);
+border-radius: 14px;
+padding: 12px;
+font-size: 0.78rem;
+color: #a5f3fc;
+overflow-x: auto;
+direction: ltr;
+text-align: left;
+white-space: pre-wrap;
+word-break: break-word;
+}
+
+.toast {
+position: fixed;
+bottom: 18px;
+left: 50%;
+transform: translateX(-50%);
+background: #1e293b;
+color: #fff;
+border: 1px solid rgba(6, 182, 212, 0.5);
+padding: 10px 18px;
+border-radius: 12px;
+font-size: 0.85rem;
+z-index: 999;
+display: none;
+box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 560px) {
+.tabs {
+grid-template-columns: repeat(2, 1fr);
+}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+<div class="brand-row">
+<div class="brand-title">🕵️‍♂️ ربات مستقل دایره جنایی (مغز، پرونده‌ها و API)</div>
+<div class="badge">● آماده اجرا و اتصال</div>
+</div>
+<div class="stats">
+<div class="stat-box">
+<div class="stat-label">شناسه / لینک Endpoint</div>
+<div class="stat-value" id="statEndpointId">-</div>
+</div>
+<div class="stat-box">
+<div class="stat-label">کلید API فعال</div>
+<div class="stat-value" id="statApiKey">-</div>
+</div>
+<div class="stat-box">
+<div class="stat-label">پرونده‌های فعال</div>
+<div class="stat-value" id="statActiveCases">0</div>
+</div>
+<div class="stat-box">
+<div class="stat-label">قانون ضدلو دادن</div>
+<div class="stat-value" style="color: var(--emerald);">فعال ✓</div>
+</div>
+</div>
+</header>
+
+<nav class="tabs">
+<button class="tab-btn active" data-tab="brain">🧠 آموزش و مغز ربات</button>
+<button class="tab-btn" data-tab="cases">📁 مدیریت پرونده‌ها</button>
+<button class="tab-btn" data-tab="rewards">🪙 جوایز و سکه</button>
+<button class="tab-btn" data-tab="api">🔌 کلید API و تست JSON</button>
+</nav>
+
+<!-- تب ۱: آموزش و مغز ربات -->
+<section class="panel active" id="tab-brain">
+<h2>آموزش اختصاصی و حافظه ربات</h2>
+<p class="desc">
+هر دستور، سبک بازجویی یا قانون اختصاصی که اینجا بنویسی، در حافظه داخلی ربات ذخیره می‌شود تا در پاسخ‌های بازجویی و مدیریت پرونده‌ها لحاظ شود.
+</p>
+
+<div class="field">
+<label for="botPersona">شخصیت و لحن پاسخ‌گویی ربات</label>
+<input id="botPersona" type="text" />
+</div>
+
+<div class="field">
+<label for="customTraining">قوانین و آموزش‌های یادداده‌شده توسط شما (هر خط یک قانون/نکته)</label>
+<textarea id="customTraining"></textarea>
+</div>
+
+<div class="field">
+<label for="antiSpoilerNote">قانون طلایی ضدلو دادن (همیشه فعال)</label>
+<input id="antiSpoilerNote" type="text" readonly />
+</div>
+
+<div class="btn-row">
+<button class="action-btn green-btn" onclick="saveBrain()">💾 ذخیره در حافظه ربات</button>
+<button class="action-btn ghost-btn" onclick="exportBackup()">📤 خروجی پشتیبان JSON</button>
+<button class="action-btn ghost-btn" onclick="triggerImport()">📥 وارد کردن پشتیبان</button>
+<button class="action-btn red-btn" onclick="resetDefaults()">↺ بازگردانی پیش‌فرض</button>
+<input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="handleImportFile(event)" />
+</div>
+</section>
+
+<!-- تب ۲: مدیریت پرونده‌ها -->
+<section class="panel" id="tab-cases">
+<h2>ساخت پرونده جدید و مدیریت پرونده‌های موجود</h2>
+<p class="desc">
+پرونده جدید بساز، تایم‌لاین و مظنونین و مدارکش را مشخص کن، و پرونده‌های دلخواه را فعال، غیرفعال یا حذف کن. پرونده‌های غیرفعال در خروجی generate_case ارسال نمی‌شوند.
+</p>
+
+<div class="grid-2">
+<div class="field">
+<label for="newCaseTitle">عنوان پرونده</label>
+<input id="newCaseTitle" type="text" placeholder="مثلاً: سرقت کلید خزانه نیمه‌شب" />
+</div>
+<div class="field">
+<label for="newCaseDiff">سطح سختی</label>
+<select id="newCaseDiff">
+<option value="easy">آسان</option>
+<option value="medium" selected>متوسط</option>
+<option value="hard">سخت</option>
+<option value="pro">حرفه‌ای</option>
+</select>
+</div>
+</div>
+
+<div class="field">
+<label for="newCaseSummary">خلاصه صحنه جرم</label>
+<textarea id="newCaseSummary" placeholder="شرح کوتاه ماجرا و محل وقوع اتفاق..."></textarea>
+</div>
+
+<div class="field">
+<label for="newCaseTimeline">تایم‌لاین رویدادها (هر خط یک رویداد با ساعت/ترتیب)</label>
+<textarea id="newCaseTimeline" placeholder="۲۲:۰۰ - ورود مهمانان به سالن ۲۲:۲۰ - خاموش شدن چراغ‌ها ۲۲:۳۵ - کشف مفقود شدن مدرک"></textarea>
+</div>
+
+<div class="grid-2">
+<div class="field">
+<label for="newCaseSuspects">مظنونین (با کاما جدا کن)</label>
+<input id="newCaseSuspects" type="text" placeholder="سعید، نگار، امیر" />
+</div>
+<div class="field">
+<label for="newCaseCulprit">مظنون واقعی (فقط در مغز ربات می‌ماند و لو نمی‌رود)</label>
+<input id="newCaseCulprit" type="text" placeholder="نگار" />
+</div>
+</div>
+
+<div class="grid-2">
+<div class="field">
+<label for="newCaseClues">مدارک و سرنخ‌ها (با کاما جدا کن)</label>
+<input id="newCaseClues" type="text" placeholder="گزارش دوربین، اثر انگشت، یادداشت" />
+</div>
+<div class="field">
+<label for="newCaseWinningClue">مدرک کلیدی حل پرونده (لو نمی‌رود)</label>
+<input id="newCaseWinningClue" type="text" placeholder="گزارش دوربین" />
+</div>
+</div>
+
+<div class="btn-row">
+<button class="action-btn gold-btn" onclick="addNewCase()">➕ افزودن پرونده به ربات</button>
+</div>
+
+<hr style="border-color: var(--border); margin: 18px 0;" />
+<h2>لیست پرونده‌های ثبت‌شده در ربات</h2>
+<div id="casesList"></div>
+</section>
+
+<!-- تب ۳: جوایز و سکه -->
+<section class="panel" id="tab-rewards">
+<h2>تنظیم جوایز (XP و سکه) و جریمه خطا بر اساس سطح سختی</h2>
+<p class="desc">
+هر زمان مقدار XP یا سکه را تغییر دهی و ذخیره کنی، در خروجی پرونده‌ها و تأیید حکم اعمال می‌شود.
+</p>
+
+<div class="grid-2">
+<div class="field">
+<label for="rewardEasyXp">آسان — XP</label>
+<input id="rewardEasyXp" type="number" min="0" />
+</div>
+<div class="field">
+<label for="rewardEasyCoin">آسان — سکه</label>
+<input id="rewardEasyCoin" type="number" min="0" />
+</div>
+<div class="field">
+<label for="rewardMediumXp">متوسط — XP</label>
+<input id="rewardMediumXp" type="number" min="0" />
+</div>
+<div class="field">
+<label for="rewardMediumCoin">متوسط — سکه</label>
+<input id="rewardMediumCoin" type="number" min="0" />
+</div>
+<div class="field">
+<label for="rewardHardXp">سخت — XP</label>
+<input id="rewardHardXp" type="number" min="0" />
+</div>
+<div class="field">
+<label for="rewardHardCoin">سخت — سکه</label>
+<input id="rewardHardCoin" type="number" min="0" />
+</div>
+<div class="field">
+<label for="rewardProXp">حرفه‌ای — XP</label>
+<input id="rewardProXp" type="number" min="0" />
+</div>
+<div class="field">
+<label for="rewardProCoin">حرفه‌ای — سکه</label>
+<input id="rewardProCoin" type="number" min="0" />
+</div>
+</div>
+
+<div class="field">
+<label for="wrongPenaltyCoin">جریمه سکه در صورت اشتباه زدن مظنون یا مدرک</label>
+<input id="wrongPenaltyCoin" type="number" min="0" />
+</div>
+
+<div class="btn-row">
+<button class="action-btn green-btn" onclick="saveRewards()">💾 ذخیره جوایز جدید</button>
+</div>
+</section>
+
+<!-- تب ۴: کلید API و تست JSON -->
+<section class="panel" id="tab-api">
+<h2>کلید API، نشانی اتصال و شبیه‌ساز درخواست JSON</h2>
+<p class="desc">
+شناسه/لینک و کلید API اختصاصی را تنظیم یا کپی کن و درخواست‌های ping، generate_case، interrogate و verify_accusation را تست کن.
+</p>
+
+<div class="grid-2">
+<div class="field">
+<label for="apiEndpointUrl">شناسه / آدرس Endpoint ربات</label>
+<input id="apiEndpointUrl" type="text" />
+</div>
+<div class="field">
+<label for="apiKeyInput">کلید API (API Key)</label>
+<input id="apiKeyInput" type="text" />
+</div>
+</div>
+
+<div class="btn-row">
+<button class="action-btn green-btn" onclick="saveApiConfig()">🔑 ذخیره کلید و آدرس</button>
+<button class="action-btn ghost-btn" onclick="generateNewKey()">🎲 تولید کلید جدید</button>
+<button class="action-btn ghost-btn" onclick="copyText(state.apiKey, 'کلید API کپی شد.')">📋 کپی کلید API</button>
+<button class="action-btn ghost-btn" onclick="copyText(state.endpointId, 'شناسه Endpoint کپی شد.')">📋 کپی Endpoint</button>
+</div>
+
+<hr style="border-color: var(--border); margin: 18px 0;" />
+
+<div class="field">
+<label for="testPayload">بدنه درخواست JSON برای تست موتور API</label>
+<textarea id="testPayload" style="direction: ltr; text-align: left; min-height: 135px;"></textarea>
+</div>
+
+<div class="btn-row">
+<button class="action-btn gold-btn" onclick="runApiTest()">▶ اجرای درخواست JSON</button>
+<button class="action-btn ghost-btn" onclick="loadSample('ping')">نمونه ping</button>
+<button class="action-btn ghost-btn" onclick="loadSample('generate_case')">نمونه generate_case</button>
+<button class="action-btn ghost-btn" onclick="loadSample('interrogate')">نمونه interrogate</button>
+<button class="action-btn ghost-btn" onclick="loadSample('verify_accusation')">نمونه verify_accusation</button>
+</div>
+
+<div class="field" style="margin-top: 14px;">
+<label>پاسخ JSON ربات (با رعایت قانون عدم لو دادن قاتل واقعی قبل از حل پرونده)</label>
+<pre id="apiResponseBox">{ "status": "ready" }</pre>
+</div>
+</section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "DETECTIVE_INDEPENDENT_BOT_FINAL_V1";
+
+const DEFAULT_STATE = {
+endpointId: "bot-detective-core-v1",
+apiKey: "dj-live-key-948271",
+persona: "بازپرس ارشد و ربات تحلیلگر مستقل دایره جنایی؛ دقیق، منطقی، فارسی‌زبان و کاملاً پایبند به تایم‌لاین.",
+trainingRules: [
+"در هیچ پاسخی قبل از حل پرونده، نام قاتل اصلی یا ترکیب برنده را مستقیماً لو نده.",
+"همیشه زمان دقیق و تناقض‌های تایم‌لاین را ملاک ارزیابی قرار بده.",
+"در بازجویی از مظنونین، دفاعیات و طفره‌رفتن‌های منطقی متناسب با نقششان بده."
+ ],
+antiSpoilerRule: "ممنوعیت مطلق لو دادن قاتل واقعی یا کلید برنده پیش از حل کامل پرونده.",
+rewards: {
+easy: { xp: 100, coin: 30 },
+medium: { xp: 180, coin: 55 },
+hard: { xp: 280, coin: 90 },
+pro: { xp: 420, coin: 140 },
+wrongPenaltyCoin: 15
+},
+cases: [
+{
+id: "CASE-101",
+title: "ساعت از کار افتاده در عمارت قدیمی",
+difficulty: "medium",
+active: true,
+summary: "ساعت دیواری سالن در ۲۲:۱۵ متوقف شد. مظنونین ادعاهای متفاوتی درباره حضور در راهرو دارند.",
+timeline: [
+"۲۲:۰۰ - قطع کوتاه برق طبقه اول به مدت ۳ دقیقه",
+"۲۲:۱۵ - توقف ناگهانی ساعت دیواری سالن",
+"۲۲:۲۵ - ثبت خروج کارت کلید از در غربی"
+ ],
+suspects: ["کاوه", "مهسا", "آرش"],
+witnesses: ["سرایدار", "خدمتکار"],
+clues: ["کارت کلید در غربی", "گزارش قطع برق", "یادداشت نیمه‌سوخته"],
+culprit: "مهسا",
+winningClue: "کارت کلید در غربی"
+},
+{
+id: "CASE-102",
+title: "گم شدن نسخه خطی آزمایشگاه",
+difficulty: "hard",
+active: true,
+summary: "نسخه خطی تحقیقاتی از میز قفل‌شده برداشته شد اما قفل ظاهراً دست‌نخورده است.",
+timeline: [
+"۲۱:۱۰ - روشن شدن سیستم تهویه آزمایشگاه",
+"۲۱:۳۵ - عبور سایه در راهرو شمالی طبق دوربین",
+"۲۱:۵۰ - خاموش شدن چراغ مطالعه"
+ ],
+suspects: ["دکتر راد", "نیما", "الهام"],
+witnesses: ["نگهبان شیفت"],
+clues: ["اثر انگشت روی لولا", "دفترچه ورود شبانه", "کد دوم کلید یدک"],
+culprit: "نیما",
+winningClue: "کد دوم کلید یدک"
+}
+]
+};
+
+function cloneDefault() {
+return JSON.parse(JSON.stringify(DEFAULT_STATE));
+}
+
+function loadState() {
+try {
+const raw = localStorage.getItem(STORAGE_KEY);
+if (!raw) return cloneDefault();
+const parsed = JSON.parse(raw);
+const base = cloneDefault();
+return {
+...base,
+...parsed,
+rewards: {
+...base.rewards,
+...(parsed.rewards || {})
+},
+cases: Array.isArray(parsed.cases) ? parsed.cases : base.cases
+};
+} catch {
+return cloneDefault();
+}
+}
+
+let state = loadState();
+
+function persistState() {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+renderHeader();
+}
+
+function showToast(msg) {
+const el = document.getElementById("toast");
+el.textContent = msg;
+el.style.display = "block";
+clearTimeout(window.__toastTimer);
+window.__toastTimer = setTimeout(() => {
+el.style.display = "none";
+}, 2600);
+}
+
+function copyText(text, successMsg) {
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => {
+showToast("کپی انجام نشد؛ متن را دستی انتخاب کن.");
+});
+} else {
+showToast("کپی در این مرورگر پشتیبانی نمی‌شود.");
+}
+}
+
+function renderHeader() {
+document.getElementById("statEndpointId").textContent = state.endpointId;
+document.getElementById("statApiKey").textContent = state.apiKey;
+const activeCount = state.cases.filter(c => c.active).length;
+document.getElementById("statActiveCases").textContent = activeCount;
+}
+
+function fillForms() {
+document.getElementById("botPersona").value = state.persona;
+document.getElementById("customTraining").value = state.trainingRules.join("\n");
+document.getElementById("antiSpoilerNote").value = state.antiSpoilerRule;
+
+document.getElementById("rewardEasyXp").value = state.rewards.easy.xp;
+document.getElementById("rewardEasyCoin").value = state.rewards.easy.coin;
+document.getElementById("rewardMediumXp").value = state.rewards.medium.xp;
+document.getElementById("rewardMediumCoin").value = state.rewards.medium.coin;
+document.getElementById("rewardHardXp").value = state.rewards.hard.xp;
+document.getElementById("rewardHardCoin").value = state.rewards.hard.coin;
+document.getElementById("rewardProXp").value = state.rewards.pro.xp;
+document.getElementById("rewardProCoin").value = state.rewards.pro.coin;
+document.getElementById("wrongPenaltyCoin").value = state.rewards.wrongPenaltyCoin;
+
+document.getElementById("apiEndpointUrl").value = state.endpointId;
+document.getElementById("apiKeyInput").value = state.apiKey;
+
+renderCases();
+renderHeader();
+}
+
+function renderCases() {
+const container = document.getElementById("casesList");
+if (!state.cases.length) {
+container.innerHTML = <p class="desc"&gt;هنوز پرونده‌ای ثبت نشده است.&lt;/p>;
+return;
+}
+
+const diffLabels = {
+easy: "آسان",
+medium: "متوسط",
+hard: "سخت",
+pro: "حرفه‌ای"
+};
+
+container.innerHTML = state.cases.map(c => {
+const reward = state.rewards[c.difficulty] || state.rewards.medium;
+const tlItems = (c.timeline || []).map(item => <div&gt;• ${item}</div>).join(""); return
+<div class="case-card">
+<div class="case-head">
+<div>
+<strong>${c.title}&lt;/strong&gt; &lt;span style="color: var(--muted); font-size: 0.78rem;"&gt;(${c.id})</span>
+</div>
+<div style="display:flex; gap:6px; flex-wrap:wrap;">
+<span class="tag tag-diff">${diffLabels[c.difficulty] || c.difficulty}&lt;/span&gt; &lt;span class="tag ${c.active ? "tag-active" : "tag-inactive"}">
+${c.active ? "فعال در بازی" : "غیرفعال"} &lt;/span&gt; &lt;/div&gt; &lt;/div&gt; &lt;p class="desc" style="margin-bottom:8px;"&gt;${c.summary}</p>
+<div class="timeline-preview">
+<strong style="color: var(--cyan);">تایم‌لاین پرونده:</strong>
+${tlItems || "&lt;div&gt;تایم‌لاین ثبت نشده است.&lt;/div&gt;"} &lt;/div&gt; &lt;div style="font-size:0.8rem; color:#cbd5e1; margin-bottom:10px;"&gt; مظنونین: ${(c.suspects || []).join("، ")} | مدارک: ${(c.clues || []).join("، ")} | جایزه سطح: ${reward.xp} XP / ${reward.coin} سکه &lt;/div&gt; &lt;div class="btn-row"&gt; &lt;button class="action-btn ghost-btn" onclick="toggleCase('${c.id}')">
+${c.active ? "⏸ غیرفعال کردن" : "▶ فعال کردن"} &lt;/button&gt; &lt;button class="action-btn red-btn" onclick="deleteCase('${c.id}')">🗑 حذف پرونده</button>
+</div>
+</div>
+`;
+}).join("");
+}
+
+function saveBrain() {
+state.persona = document.getElementById("botPersona").value.trim() || DEFAULT_STATE.persona;
+const lines = document.getElementById("customTraining").value
+.split("\n")
+.map(s => s.trim())
+.filter(Boolean);
+state.trainingRules = lines.length ? lines : [...DEFAULT_STATE.trainingRules];
+persistState();
+showToast("آموزش‌ها و حافظه ربات ذخیره شد.");
+}
+
+function exportBackup() {
+const dataStr = JSON.stringify(state, null, 2);
+const blob = new Blob([dataStr], { type: "application/json" });
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+a.href = url;
+a.download = "detective-bot-backup.json";
+a.click();
+URL.revokeObjectURL(url);
+showToast("فایل پشتیبان JSON دانلود شد.");
+}
+
+function triggerImport() {
+document.getElementById("importFileInput").click();
+}
+
+function handleImportFile(event) {
+const file = event.target.files?.[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = () => {
+try {
+const imported = JSON.parse(String(reader.result || ""));
+if (!imported || typeof imported !== "object") throw new Error("ساختار نامعتبر");
+const base = cloneDefault();
+state = {
+...base,
+...imported,
+rewards: { ...base.rewards, ...(imported.rewards || {}) },
+cases: Array.isArray(imported.cases) ? imported.cases : base.cases
+};
+persistState();
+fillForms();
+showToast("پشتیبان با موفقیت بازیابی شد.");
+} catch {
+showToast("فایل پشتیبان معتبر نیست.");
+}
+};
+reader.readAsText(file);
+event.target.value = "";
+}
+
+function resetDefaults() {
+state = cloneDefault();
+persistState();
+fillForms();
+showToast("تنظیمات به حالت پیش‌فرض برگشت.");
+}
+
+function addNewCase() {
+const title = document.getElementById("newCaseTitle").value.trim();
+const difficulty = document.getElementById("newCaseDiff").value;
+const summary = document.getElementById("newCaseSummary").value.trim();
+const timelineRaw = document.getElementById("newCaseTimeline").value.trim();
+const suspectsRaw = document.getElementById("newCaseSuspects").value.trim();
+const culprit = document.getElementById("newCaseCulprit").value.trim();
+const cluesRaw = document.getElementById("newCaseClues").value.trim();
+const winningClue = document.getElementById("newCaseWinningClue").value.trim();
+
+if (!title || !summary || !suspectsRaw || !culprit) {
+showToast("عنوان، خلاصه، مظنونین و مظنون واقعی را وارد کن.");
+return;
+}
+
+const suspects = suspectsRaw.split(/[,،]/).map(s => s.trim()).filter(Boolean);
+if (!suspects.includes(culprit)) {
+suspects.push(culprit);
+}
+
+const timeline = timelineRaw
+? timelineRaw.split("\n").map(s => s.trim()).filter(Boolean)
+: [
+"آغاز بازه - ثبت گزارش اولیه صحنه جرم",
+"میانه بازه - بررسی اظهارات مظنونین و زمان‌بندی",
+"پایان بازه - تطبیق سرنخ‌ها با تایم‌لاین"
+ ];
+
+const clues = cluesRaw
+? cluesRaw.split(/[,،]/).map(s => s.trim()).filter(Boolean)
+: ["سرنخ شماره ۱", "سرنخ شماره ۲"];
+
+const finalWinningClue = winningClue || clues[0] || "مدرک کلیدی";
+if (!clues.includes(finalWinningClue)) {
+clues.push(finalWinningClue);
+}
+
+const newCase = {
+id: "CASE-" + Math.floor(200 + Math.random() * 799),
+title,
+difficulty,
+active: true,
+summary,
+timeline,
+suspects,
+witnesses: ["شاهد شماره ۱"],
+clues,
+culprit,
+winningClue: finalWinningClue
+};
+
+state.cases.unshift(newCase);
+persistState();
+renderCases();
+
+document.getElementById("newCaseTitle").value = "";
+document.getElementById("newCaseSummary").value = "";
+document.getElementById("newCaseTimeline").value = "";
+document.getElementById("newCaseSuspects").value = "";
+document.getElementById("newCaseCulprit").value = "";
+document.getElementById("newCaseClues").value = "";
+document.getElementById("newCaseWinningClue").value = "";
+showToast("پرونده جدید اضافه و فعال شد.");
+}
+
+function toggleCase(id) {
+const item = state.cases.find(c => c.id === id);
+if (!item) return;
+item.active = !item.active;
+persistState();
+renderCases();
+showToast("وضعیت پرونده تغییر کرد.");
+}
+
+function deleteCase(id) {
+state.cases = state.cases.filter(c => c.id !== id);
+persistState();
+renderCases();
+showToast("پرونده حذف شد.");
+}
+
+function saveRewards() {
+state.rewards = {
+easy: {
+xp: Number(document.getElementById("rewardEasyXp").value) || 0,
+coin: Number(document.getElementById("rewardEasyCoin").value) || 0
+},
+medium: {
+xp: Number(document.getElementById("rewardMediumXp").value) || 0,
+coin: Number(document.getElementById("rewardMediumCoin").value) || 0
+},
+hard: {
+xp: Number(document.getElementById("rewardHardXp").value) || 0,
+coin: Number(document.getElementById("rewardHardCoin").value) || 0
+},
+pro: {
+xp: Number(document.getElementById("rewardProXp").value) || 0,
+coin: Number(document.getElementById("rewardProCoin").value) || 0
+},
+wrongPenaltyCoin: Number(document.getElementById("wrongPenaltyCoin").value) || 0
+};
+persistState();
+renderCases();
+showToast("جوایز XP و سکه ذخیره شدند.");
+}
+
+function saveApiConfig() {
+state.endpointId = document.getElementById("apiEndpointUrl").value.trim() || DEFAULT_STATE.endpointId;
+state.apiKey = document.getElementById("apiKeyInput").value.trim() || DEFAULT_STATE.apiKey;
+persistState();
+showToast("شناسه و کلید API ذخیره شد.");
+}
+
+function generateNewKey() {
+const rand = Math.floor(100000 + Math.random() * 899999);
+state.apiKey = "dj-key-" + rand;
+document.getElementById("apiKeyInput").value = state.apiKey;
+persistState();
+showToast("کلید API جدید ساخته شد.");
+}
+
+// موتور پردازش درخواست‌های JSON
+function handleBotApiRequest(payload) {
+if (!payload || payload.api_key !== state.apiKey) {
+return {
+ok: false,
+error: "INVALID_API_KEY",
+message: "کلید API نامعتبر است."
+};
+}
+
+const action = payload.action;
+
+if (action === "ping") {
+return {
+ok: true,
+action: "ping",
+bot: state.endpointId,
+rules_loaded: state.trainingRules.length,
+active_cases: state.cases.filter(c => c.active).length,
+message: "اتصال به مغز ربات مستقل برقرار است."
+};
+}
+
+if (action === "generate_case") {
+const excluded = new Set(payload.excluded_case_ids || []);
+const diff = payload.difficulty || "medium";
+const pool = state.cases.filter(c => c.active && !excluded.has(c.id));
+const chosen = pool.find(c => c.difficulty === diff) || pool[0];
+
+if (!chosen) {
+return {
+ok: false,
+action: "generate_case",
+error: "NO_AVAILABLE_CASE",
+message: "پرونده فعال جدیدی موجود نیست."
+};
+}
+
+const reward = state.rewards[chosen.difficulty] || state.rewards.medium;
+
+// مظنون واقعی و مدرک برنده ارسال نمی‌شوند تا لو نرود
+return {
+ok: true,
+action: "generate_case",
+case_data: {
+id: chosen.id,
+title: chosen.title,
+difficulty: chosen.difficulty,
+summary: chosen.summary,
+timeline: chosen.timeline,
+suspects: chosen.suspects,
+witnesses: chosen.witnesses,
+clues: chosen.clues,
+reward_xp: reward.xp,
+reward_coin: reward.coin,
+wrong_penalty_coin: state.rewards.wrongPenaltyCoin
+}
+};
+}
+
+if (action === "interrogate") {
+const targetCase = state.cases.find(c => c.id === payload.case_id) || state.cases[0];
+const character = payload.character_name || "مظنون";
+const firstEvent = targetCase?.timeline?.[0] || "گزارش اولیه";
+return {
+ok: true,
+action: "interrogate",
+case_id: targetCase?.id || "UNKNOWN",
+character_name: character,
+reply: ``${character} در پاسخ به پرسش شما با اشاره به تایم‌لاین (${firstEvent}) توضیح می‌دهد و از موضع خود دفاع می‌کند (بدون لو دادن قاتل واقعی پرونده).`
+};
+}
+
+if (action === "verify_accusation") {
+const targetCase = state.cases.find(c => c.id === payload.case_id);
+if (!targetCase) {
+return { ok: false, error: "CASE_NOT_FOUND" };
+}
+
+const isCorrect =
+payload.accused_suspect === targetCase.culprit &&
+(!payload.selected_clue || payload.selected_clue === targetCase.winningClue);
+
+const reward = state.rewards[targetCase.difficulty] || state.rewards.medium;
+const attempt = Number(payload.attempt_number || 1);
+
+if (isCorrect) {
+const factor = attempt === 1 ? 1 : 0.7;
+return {
+ok: true,
+action: "verify_accusation",
+correct: true,
+culprit: targetCase.culprit,
+awarded_xp: Math.round(reward.xp * factor),
+awarded_coin: Math.round(reward.coin * factor),
+message: "اتهام به‌درستی اثبات شد و پرونده حل گردید."
+};
+}
+
+return {
+ok: true,
+action: "verify_accusation",
+correct: false,
+attempt_number: attempt,
+permanent_close: attempt >= 2,
+coin_penalty: state.rewards.wrongPenaltyCoin,
+message: attempt >= 2
+? "فرصت دوم هم به خطا رفت؛ پرونده به صورت دائمی مختومه شد."
+: "سرنخ یا متهم با شواهد هم‌خوانی ندارد؛ یک فرصت دیگر باقی است."
+};
+}
+
+return {
+ok: false,
+error: "UNKNOWN_ACTION",
+message: "کنش درخواستی پشتیبانی نمی‌شود."
+};
+}
+
+function loadSample(type) {
+const sampleCaseId = state.cases[0]?.id || "CASE-101";
+const sampleSuspect = state.cases[0]?.suspects?.[0] || "کاوه";
+const sampleClue = state.cases[0]?.clues?.[0] || "کارت کلید در غربی";
+
+const samples = {
+ping: {
+api_key: state.apiKey,
+action: "ping"
+},
+generate_case: {
+api_key: state.apiKey,
+action: "generate_case",
+difficulty: "medium",
+player_rank: 1,
+excluded_case_ids: []
+},
+interrogate: {
+api_key: state.apiKey,
+action: "interrogate",
+case_id: sampleCaseId,
+character_type: "suspect",
+character_name: sampleSuspect,
+question: "در بازه زمانی ثبت‌شده در تایم‌لاین دقیقاً کجا بودی؟"
+},
+verify_accusation: {
+api_key: state.apiKey,
+action: "verify_accusation",
+case_id: sampleCaseId,
+accused_suspect: sampleSuspect,
+selected_clue: sampleClue,
+attempt_number: 1
+}
+};
+
+document.getElementById("testPayload").value = JSON.stringify(samples[type] || samples.ping, null, 2);
+}
+
+function runApiTest() {
+try {
+const raw = document.getElementById("testPayload").value;
+const parsed = JSON.parse(raw);
+const result = handleBotApiRequest(parsed);
+document.getElementById("apiResponseBox").textContent = JSON.stringify(result, null, 2);
+showToast("درخواست JSON اجرا شد.");
+} catch (err) {
+document.getElementById("apiResponseBox").textContent = JSON.stringify({
+ok: false,
+error: "INVALID_JSON",
+message: err.message
+}, null, 2);
+showToast("فرمت JSON نامعتبر است.");
+}
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+btn.addEventListener("click", () => {
+document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+btn.classList.add("active");
+document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+});
+});
+
+fillForms();
+loadSample("generate_case");
+</script>
+</body>
+</html>
